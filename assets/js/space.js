@@ -547,9 +547,9 @@ function load(url, srgb) {
   }, undefined, rej));
 }
 Promise.all([
-  load('/assets/tex/earth_day.jpg', true),
-  load('/assets/tex/earth_night.jpg', true),
-  load('/assets/tex/earth_brc.jpg', false)
+  load('assets/tex/earth_day.jpg', true),
+  load('assets/tex/earth_night.jpg', true),
+  load('assets/tex/earth_brc.jpg', false)
 ]).then(([day, night, brc]) => {
   earthUniforms.dayMap.value = day;
   earthUniforms.nightMap.value = night;

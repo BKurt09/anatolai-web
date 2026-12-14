@@ -23,7 +23,7 @@ a{color:inherit}
 /* ---------- Background canvas ---------- */
 #space{position:fixed;inset:0;width:100vw;height:100vh;height:100lvh;z-index:0;display:block;opacity:0;transition:opacity 1.6s ease}
 #space.ready{opacity:1}
-.space-fallback{position:fixed;inset:0;z-index:0;background:#03050c url('/assets/img/poster.jpg') center bottom/cover no-repeat;opacity:0;transition:opacity 1s}
+.space-fallback{position:fixed;inset:0;z-index:0;background:#03050c url('../img/poster.jpg') center bottom/cover no-repeat;opacity:0;transition:opacity 1s}
 .no-webgl .space-fallback{opacity:1}
 .vignette{position:fixed;inset:0;z-index:1;pointer-events:none;
   background:radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(0,0,0,.55) 100%)}
