@@ -229,6 +229,7 @@ main,footer,.site-header{position:relative;z-index:2}
 @keyframes brandFailsafe{to{opacity:1}}
 .brand-js .site-header .brand.placed{opacity:1;transition:opacity .4s ease}
 /* intro stages */
+.brand.prep,.brand.prep *{transition:none!important}
 .brand.intro .bl-mid{opacity:0;filter:blur(7px);transform:translateY(.4em)}
 .brand.intro .bl-edge{opacity:0;color:var(--accent)}
 .brand.intro .brand-mark{opacity:0;transform:rotate(-135deg) scale(.55)}

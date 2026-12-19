@@ -62,8 +62,11 @@
       if (window.scrollY >= 40) { brand.classList.add('placed'); return; }
       var widths = [];
       mids.forEach(function (el, i) { widths.push(el.getBoundingClientRect().width); el.style.setProperty('--i', String(Math.abs(i - 2.5) | 0)); });
-      brand.classList.add('intro');
+      // jump straight to the hidden start state (no fade-out of mark/letters), then reveal
+      brand.classList.add('prep', 'intro');
       mids.forEach(function (el) { el.style.width = '0px'; });
+      void brand.offsetWidth;
+      brand.classList.remove('prep');
       brand.classList.add('placed');
       if (fly) { var until = performance.now() + 2600; (function loop() { place(); if (performance.now() < until) requestAnimationFrame(loop); })(); }
       setTimeout(function () { brand.classList.add('ai'); }, 250);
