@@ -318,7 +318,7 @@ const dcLinks = makeSegments(N_DC * 3, dcLinkMat);
 constellation.add(dcLinks);
 
 // ---------------------------------------------------------------- Anatolia: ground station + HAPS
-const ANKARA = { lat: 39.93, lon: 32.86 };
+const ANKARA = { lat: 39.8703, lon: 32.6793 }; // 39°52′13″N 32°40′45.5″E
 const HAPS = [{ lat: 39.3, lon: 29.6 }, { lat: 38.3, lon: 35.4 }, { lat: 40.3, lon: 39.6 }];
 const HAPS_R = 1.022;
 
