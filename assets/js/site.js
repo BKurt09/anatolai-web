@@ -13,6 +13,76 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
+  // Brand: "A" + "I" meet as "AI", the name unfolds between them, then the
+  // whole lockup docks into the header as the visitor scrolls.
+  (function brandIntro() {
+    var root = document.documentElement;
+    var brand = header.querySelector('.brand');
+    var slot = document.getElementById('brandSlot');
+    if (!brand || !root.classList.contains('brand-js')) return;
+    var mark = brand.querySelector('.brand-mark');
+    var mids = brand.querySelectorAll('.bl-mid');
+    var fly = root.classList.contains('brand-fly') && slot;
+    var base = null, scale = 1, raf = 0;
+
+    function measure() {
+      brand.style.transform = 'none';
+      var r = brand.getBoundingClientRect();
+      base = { left: r.left, top: r.top, h: r.height };
+      scale = Math.max(1.6, Math.min(3, innerWidth / 480)); // independent of the unfolding width
+      root.style.setProperty('--slot-h', (r.height * scale).toFixed(1) + 'px');
+    }
+    function place() {
+      raf = 0;
+      if (!fly || !base) return;
+      var s = slot.getBoundingClientRect();
+      var p = Math.min(1, Math.max(0, window.scrollY / (innerHeight * 0.45)));
+      var e = 1 - Math.pow(1 - p, 3); // easeOutCubic: shrinks early, settles softly
+      var k = scale + (1 - scale) * e;
+      var w = brand.offsetWidth; // layout width (changes while the name unfolds)
+      var fromX = s.left + s.width / 2 - (w * scale) / 2;
+      // ride up with the hero until reaching the header line, never above it
+      var fromY = Math.max(s.top + s.height / 2 - base.h / 2, base.top);
+      var x = (fromX - base.left) * (1 - e), y = (fromY - base.top) * (1 - e);
+      brand.style.transform = 'translate3d(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px,0) scale(' + k.toFixed(4) + ')';
+      // the 8-ray mark turns a quarter while docking and lands exactly as registered
+      mark.style.rotate = (e * 90).toFixed(2) + 'deg';
+    }
+    function queue() { if (!raf) raf = requestAnimationFrame(place); }
+
+    if (fly) {
+      measure(); place();
+      window.addEventListener('scroll', queue, { passive: true });
+      window.addEventListener('resize', function () { measure(); place(); });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { measure(); place(); });
+    }
+
+    // Intro only at the top of the page; deep links show the finished lockup.
+    function runIntro() {
+      if (window.scrollY >= 40) { brand.classList.add('placed'); return; }
+      var widths = [];
+      mids.forEach(function (el, i) { widths.push(el.getBoundingClientRect().width); el.style.setProperty('--i', String(Math.abs(i - 2.5) | 0)); });
+      brand.classList.add('intro');
+      mids.forEach(function (el) { el.style.width = '0px'; });
+      brand.classList.add('placed');
+      if (fly) { var until = performance.now() + 2600; (function loop() { place(); if (performance.now() < until) requestAnimationFrame(loop); })(); }
+      setTimeout(function () { brand.classList.add('ai'); }, 250);
+      setTimeout(function () {
+        brand.classList.add('unfold');
+        mids.forEach(function (el, i) { el.style.width = widths[i] + 'px'; });
+      }, 1150);
+      setTimeout(function () {
+        brand.classList.remove('intro', 'ai', 'unfold');
+        mids.forEach(function (el) { el.style.width = ''; el.style.removeProperty('--i'); });
+      }, 2400);
+    }
+    // wait for the display font so letter widths are measured correctly (max 1.2 s)
+    var started = false;
+    function start() { if (!started) { started = true; if (fly) measure(); runIntro(); } }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(start);
+    setTimeout(start, 1200);
+  })();
+
   // Mobile menu
   var burger = document.getElementById('burger');
   var nav = document.getElementById('nav');
